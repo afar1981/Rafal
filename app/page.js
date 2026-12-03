@@ -121,6 +121,7 @@ export default function Home(){
   const [user,setUser]=useState(null)
   const [loading,setLoading]=useState(true)
   const [promoPopupOpen,setPromoPopupOpen]=useState(false)
+  const [selectedProduct,setSelectedProduct]=useState(null)
 useEffect(()=>{
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('/sw.js')
@@ -872,10 +873,29 @@ justifyContent:'center',
                 cart={cart}
                 user={user}
                 setCart={setCart}
+                onOpen={()=>setSelectedProduct(p)}
               />
             )}
           </section>
       }
+
+      {selectedProduct && (
+        <div className="product-detail-backdrop" role="presentation" onClick={()=>setSelectedProduct(null)}>
+          <section className="product-detail-modal" role="dialog" aria-modal="true" aria-label={lang==='pl'?'Szczegóły produktu':'Product details'} onClick={e=>e.stopPropagation()}>
+            <button type="button" className="product-detail-close" onClick={()=>setSelectedProduct(null)} aria-label={lang==='pl'?'Zamknij':'Close'}>×</button>
+            <img className="product-detail-image" src={selectedProduct.image_url||imgFor(selectedProduct.id)} onError={e=>{e.currentTarget.src='/images/logo.png'}} alt={selectedProduct.name_pl||''}/>
+            <div className="product-detail-content">
+              <div className="product-detail-title">{lang==='pl'?selectedProduct.name_pl:selectedProduct.name_en}</div>
+              {selectedProduct.name_pl && selectedProduct.name_en && <div className="product-detail-translation">{lang==='pl'?selectedProduct.name_en:selectedProduct.name_pl}</div>}
+              <div className="product-detail-price">{selectedProduct.is_promotion && selectedProduct.promotion_price!=null ? `£${Number(selectedProduct.promotion_price).toFixed(2)}` : selectedProduct.price!=null ? `£${Number(selectedProduct.price).toFixed(2)}` : (lang==='pl'?'Cena ustalana indywidualnie':'Price on request')} {selectedProduct.unit==='kg'?' / kg':selectedProduct.unit?` / ${selectedProduct.unit}`:''}</div>
+              <p>{lang==='pl'?(selectedProduct.description_pl||'Tradycyjny produkt POLSKA TRADYCJA.'):(selectedProduct.description_en||'Traditional POLSKA TRADYCJA product.')}</p>
+              {selectedProduct.approximate_weight && <p><b>{lang==='pl'?'Przybliżona waga:':'Approximate weight:'}</b> {selectedProduct.approximate_weight}</p>}
+              {selectedProduct.is_promotion && <div className="product-detail-promo">🔥 {lang==='pl'?'Produkt w promocji':'Special offer'}{selectedProduct.promotion_to?` · ${lang==='pl'?'do':'until'} ${selectedProduct.promotion_to.split('-').reverse().join('.')}`:''}</div>}
+              <button type="button" className="primary product-detail-done" onClick={()=>setSelectedProduct(null)}>{lang==='pl'?'Wróć do produktów':'Back to products'}</button>
+            </div>
+          </section>
+        </div>
+      )}
     </main>
 
     <section id="kontakt" style={{
@@ -967,7 +987,7 @@ function LeafFall(){
   </>
 }
 
-function Product({p,lang,add,cart,user,setCart}){
+function Product({p,lang,add,cart,user,setCart,onOpen}){
   const isMAProduct=(p.name_pl||'').trim().toUpperCase().startsWith('M.A')
   const isEggProduct=/jajk|egg/i.test(`${p.name_pl||''} ${p.name_en||''}`)
   const weightPriced=p.unit==='kg'
@@ -994,7 +1014,12 @@ function Product({p,lang,add,cart,user,setCart}){
   return <article id={`product-${p.id}`} className="card">
     <div
       className="photo"
-      style={{position:'relative',overflow:'visible'}}
+      role="button"
+      tabIndex={0}
+      aria-label={lang==='pl'?'Zobacz szczegóły produktu':'View product details'}
+      onClick={onOpen}
+      onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onOpen?.()}}}
+      style={{position:'relative',overflow:'visible',cursor:'pointer'}}
     >
       {p.is_promotion && (
         <span className="sale-ribbon">
@@ -1017,7 +1042,7 @@ function Product({p,lang,add,cart,user,setCart}){
     <div className="info">
       <div className="names">
         <div>
-          <div className="namepl">{lang==='pl'?p.name_pl:p.name_en}</div>
+          <button type="button" className="namepl product-name-button" onClick={onOpen}>{lang==='pl'?p.name_pl:p.name_en}</button>
           <div className="nameen">{lang==='pl'?p.name_en:p.name_pl}</div>
         </div>
         {!isEggProduct && <span className="badge">{weightPriced?(lang==='pl'?'szt.':'pcs'):unit}</span>}
