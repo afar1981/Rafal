@@ -908,65 +908,6 @@ justifyContent:'center',
     </section>
 
 
-    {false && promoPopupOpen && (
-      <div
-        role="presentation"
-        onClick={closePromoPopup}
-        style={{
-          position:'fixed', inset:0, zIndex:10000,
-          display:'flex', alignItems:'center', justifyContent:'center',
-          padding:'16px', background:'rgba(20,12,8,.72)',
-          backdropFilter:'blur(3px)'
-        }}
-      >
-        <section
-          role="dialog"
-          aria-modal="true"
-          aria-label={lang==='pl'?'Nowość – schab na boczku':'New – pork loin with bacon'}
-          onClick={e=>e.stopPropagation()}
-          style={{
-            position:'relative', width:'min(420px, calc(100vw - 32px))',
-            maxHeight:'92vh', overflowY:'auto', padding:'12px',
-            borderRadius:'18px', background:'#fffdf9',
-            boxShadow:'0 18px 60px rgba(0,0,0,.38)',
-            border:'1px solid rgba(255,255,255,.8)'
-          }}
-        >
-          <button
-            type="button"
-            onClick={closePromoPopup}
-            aria-label={lang==='pl'?'Zamknij reklamę':'Close advertisement'}
-            style={{
-              position:'absolute', top:'18px', right:'18px', zIndex:2,
-              width:'38px', height:'38px', padding:0, borderRadius:'50%',
-              border:'2px solid #fff', background:'rgba(30,20,15,.82)',
-              color:'#fff', fontSize:'24px', lineHeight:1,
-              display:'flex', alignItems:'center', justifyContent:'center',
-              boxShadow:'0 2px 8px rgba(0,0,0,.25)'
-            }}
-          >×</button>
-          <img
-            src="/promotions/schab-na-boczku.webp"
-            alt="Nowość – schab na boczku posypany czosnkiem i naturalnymi przyprawami"
-            style={{
-              display:'block', width:'100%', height:'auto',
-              maxHeight:'72vh', objectFit:'contain', borderRadius:'10px'
-            }}
-          />
-          <button
-            type="button"
-            onClick={openPopupProduct}
-            className="primary"
-            style={{
-              display:'block', width:'100%', marginTop:'10px',
-              minHeight:'46px', fontSize:'15px', fontWeight:900
-            }}
-          >
-            {lang==='pl'?'ZOBACZ PRODUKT':'VIEW PRODUCT'}
-          </button>
-        </section>
-      </div>
-    )}
     <footer>
       © POLSKA TRADYCJA · Zamówienia online
     </footer>
