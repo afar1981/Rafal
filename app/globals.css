@@ -178,3 +178,22 @@
   .mobile-detail-content p{font-size:15px;line-height:1.5}
   .mobile-detail-add{width:100%;padding:15px;background:#203d2d;border-color:#203d2d;color:white;font-size:15px;margin-top:14px}
 }
+
+
+/* Mobile-only alignment for the Christmas and New Year wishes heading. */
+@media(max-width:650px){
+  .christmas-wish-title{
+    font-size:clamp(18px,5vw,22px)!important;
+    line-height:1.22!important;
+    letter-spacing:0!important;
+    margin:0 auto 12px!important;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    text-align:center;
+    max-width:100%;
+  }
+  .christmas-wish-title span{display:block;max-width:100%;text-wrap:balance}
+}
