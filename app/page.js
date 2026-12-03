@@ -62,25 +62,33 @@ function imgFor(id){
 
 function getDeliverySchedule(){
   const now=new Date()
-  const day=now.getDay()
-  const afterCutoff=day===0 && (
-    now.getHours()>15 ||
-    (now.getHours()===15 && now.getMinutes()>0) ||
-    (now.getHours()===15 && now.getMinutes()===0 && now.getSeconds()>0)
-  )
+  const holidayCutoff=new Date(2027,0,3,15,0,0)
+  let cutoff
 
-  let daysToCutoff=(7-day)%7
-  if(day===0 && afterCutoff) daysToCutoff=7
+  // Holiday pause: collect the next orders only until Sunday 3 January 2027, 15:00.
+  if(now<=holidayCutoff){
+    cutoff=new Date(2027,0,3)
+  }else{
+    const day=now.getDay()
+    const afterCutoff=day===0 && (
+      now.getHours()>15 ||
+      (now.getHours()===15 && now.getMinutes()>0) ||
+      (now.getHours()===15 && now.getMinutes()===0 && now.getSeconds()>0)
+    )
 
-  const cutoff=new Date(now)
-  cutoff.setHours(0,0,0,0)
-  cutoff.setDate(cutoff.getDate()+daysToCutoff)
+    let daysToCutoff=(7-day)%7
+    if(day===0 && afterCutoff) daysToCutoff=7
+
+    cutoff=new Date(now)
+    cutoff.setHours(0,0,0,0)
+    cutoff.setDate(cutoff.getDate()+daysToCutoff)
+  }
 
   const deliveryStart=new Date(cutoff)
-  deliveryStart.setDate(deliveryStart.getDate()+9)
+  deliveryStart.setDate(deliveryStart.getDate()+(cutoff.getTime()===new Date(2027,0,3).getTime()?8:9))
 
   const deliveryEnd=new Date(deliveryStart)
-  deliveryEnd.setDate(deliveryEnd.getDate()+3)
+  deliveryEnd.setDate(deliveryEnd.getDate()+(cutoff.getTime()===new Date(2027,0,3).getTime()?2:3))
 
   const formatDate=(date,language)=>{
     return new Intl.DateTimeFormat(language==='pl'?'pl-PL':'en-GB',{
