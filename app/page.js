@@ -434,71 +434,28 @@ const activePromotions=products.filter(p=>
         </div>
       </section>
 
-      <section className="christmas-banner" aria-label={lang==='pl'?'Zamówienia świąteczne':'Christmas orders'}>
+      <section className="christmas-banner" aria-label={lang==='pl'?'Życzenia świąteczne i noworoczne':'Christmas and New Year wishes'}>
         <div style={{
-          marginTop:'12px',
-          marginBottom:'12px',
-          padding:'14px 18px',
-          border:'3px solid #d71920',
-          borderRadius:'14px',
-          background:'linear-gradient(135deg,#176b3a 0%,#0e4d2a 100%)',
-          color:'#fff',
-          boxShadow:'0 5px 16px rgba(20,80,45,0.25)',
-          fontWeight:'900',
-          fontSize:'clamp(18px,2.5vw,24px)',
-          lineHeight:'1.4',
+          margin:'12px 0 18px',
+          padding:'22px 24px',
+          border:'2px solid #d8ad55',
+          borderRadius:'16px',
+          background:'linear-gradient(120deg,#0d482b 0%,#176b3a 52%,#0d482b 100%)',
+          color:'#fffaf0',
+          boxShadow:'0 6px 20px rgba(20,65,38,.22)',
           textAlign:'center',
-          letterSpacing:'0.2px'
+          lineHeight:'1.55'
         }}>
-          {lang==='pl'
-            ? '🎄 ZAMÓWIENIA ŚWIĄTECZNE ZBIERAMY DO 30 LISTOPADA 2026! 🎄'
-            : '🎄 CHRISTMAS ORDERS ACCEPTED UNTIL 30 NOVEMBER 2026! 🎄'}
-        </div>
-        <div style={{
-          marginTop:'12px',
-          padding:'18px 20px',
-          border:'3px solid #d71920',
-          borderRadius:'14px',
-          background:'linear-gradient(135deg,#176b3a 0%,#0e4d2a 100%)',
-          color:'#fff',
-          boxShadow:'0 5px 16px rgba(107,63,42,0.18)',
-          fontWeight:'800',
-          fontSize:'clamp(16px,2.2vw,20px)',
-          lineHeight:'1.55',
-          textAlign:'center'
-        }}>
-          <div style={{fontSize:'1.05em',marginBottom:'8px'}}>
-            {lang==='pl'
-              ? '🎄 WAŻNE – ZAMÓWIENIE ŚWIĄTECZNE 🎄'
-              : '🎄 IMPORTANT – CHRISTMAS ORDER 🎄'}
+          <div style={{fontSize:'clamp(23px,3vw,32px)',fontWeight:'900',letterSpacing:'.3px',marginBottom:'9px'}}>
+            {lang==='pl'?'🎄 WESOŁYCH ŚWIĄT I SZCZĘŚLIWEGO NOWEGO ROKU! ✨':'🎄 MERRY CHRISTMAS & A HAPPY NEW YEAR! ✨'}
           </div>
-          <div>
+          <div style={{fontSize:'clamp(15px,1.8vw,19px)',fontWeight:'600',maxWidth:'950px',margin:'0 auto'}}>
             {lang==='pl'
-              ? <>Aby złożyć zamówienie świąteczne, wpisz w uwagach do zamówienia:</>
-              : <>To place a Christmas order, enter this in the order notes:</>}
+              ? 'Niech Święta Bożego Narodzenia przyniosą Państwu spokój, radość i rodzinne ciepło, a Nowy Rok 2027 obfituje w zdrowie, szczęście i spełnienie marzeń.'
+              : 'May Christmas bring you peace, joy and the warmth of family, and may the New Year 2027 be filled with health, happiness and dreams come true.'}
           </div>
-          <style>{`
-            @keyframes christmasNotePulse {
-              0%, 100% { opacity: 1; box-shadow: 0 3px 0 #c58b00, 0 0 0 rgba(245,190,45,0); }
-              50% { opacity: .82; box-shadow: 0 3px 0 #c58b00, 0 0 12px rgba(245,190,45,.45); }
-            }
-            .christmas-order-note { animation: christmasNotePulse 2.8s ease-in-out infinite; }
-            @media (prefers-reduced-motion: reduce) { .christmas-order-note { animation: none; } }
-          `}</style>
-          <div className="christmas-order-note" style={{
-            display:'inline-block',
-            marginTop:'10px',
-            padding:'9px 16px',
-            borderRadius:'9px',
-            border:'2px solid #d9a21b',
-            background:'#fff0b8',
-            color:'#674600',
-            fontSize:'1.15em',
-            fontWeight:'900',
-            letterSpacing:'0.4px',
-            boxShadow:'0 3px 0 #c58b00'
-          }}>
-            {lang==='pl'?'ZAMÓWIENIE ŚWIĄTECZNE':'CHRISTMAS ORDER'}
+          <div style={{fontSize:'clamp(14px,1.6vw,17px)',fontWeight:'900',color:'#ffe2a0',marginTop:'12px',letterSpacing:'.5px'}}>
+            {lang==='pl'?'Serdeczne życzenia – zespół POLSKA TRADYCJA':'Warmest wishes – the POLSKA TRADYCJA team'}
           </div>
         </div>
       </section>
