@@ -900,7 +900,7 @@ justifyContent:'center',
     </section>
 
 
-    {promoPopupOpen && (
+    {false && promoPopupOpen && (
       <div
         role="presentation"
         onClick={closePromoPopup}
