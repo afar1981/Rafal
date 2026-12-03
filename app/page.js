@@ -121,6 +121,7 @@ export default function Home(){
   const [user,setUser]=useState(null)
   const [loading,setLoading]=useState(true)
   const [promoPopupOpen,setPromoPopupOpen]=useState(false)
+  const [selectedProduct,setSelectedProduct]=useState(null)
 useEffect(()=>{
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('/sw.js')
@@ -872,11 +873,14 @@ justifyContent:'center',
                 cart={cart}
                 user={user}
                 setCart={setCart}
+                onOpenDetails={setSelectedProduct}
               />
             )}
           </section>
       }
     </main>
+
+    <ProductDetails p={selectedProduct} lang={lang} add={add} onClose={()=>setSelectedProduct(null)}/>
 
     <section id="kontakt" style={{
       maxWidth:'1180px',
@@ -967,13 +971,43 @@ function LeafFall(){
   </>
 }
 
-function Product({p,lang,add,cart,user,setCart}){
+function ProductDetails({p,lang,add,onClose}){
+  if(!p) return null
+  const isEggProduct=/jajk|egg/i.test((p.name_pl||'')+' '+(p.name_en||''))
+  const unit=p.unit==='kg'?'pcs':(p.unit||'pcs')
+  const today=new Date().toISOString().slice(0,10)
+  const promotionActive=p.is_promotion && (!p.promotion_from || p.promotion_from<=today) && (!p.promotion_to || p.promotion_to>=today) && p.promotion_price!=null
+  const price=promotionActive?Number(p.promotion_price):Number(p.price)||0
+  return <div className="mobile-detail-overlay" role="dialog" aria-modal="true" aria-label={lang==='pl'?'Szczegóły produktu':'Product details'} onClick={onClose}>
+    <section className="mobile-detail-panel" onClick={e=>e.stopPropagation()}>
+      <button type="button" className="mobile-detail-close" onClick={onClose} aria-label={lang==='pl'?'Zamknij':'Close'}>×</button>
+      <img className="mobile-detail-image" src={p.image_url||imgFor(p.id)} onError={e=>{e.currentTarget.src='/images/logo.png'}} alt={p.name_pl||''}/>
+      <div className="mobile-detail-content">
+        {p.is_promotion && <div className="mobile-detail-promo">🔥 {lang==='pl'?'PROMOCJA':'SPECIAL OFFER'} 🔥</div>}
+        <h2>{lang==='pl'?p.name_pl:p.name_en}</h2>
+        <div className="mobile-detail-translation">{lang==='pl'?p.name_en:p.name_pl}</div>
+        <div className="mobile-detail-price">
+          {promotionActive && p.price!=null && <span className="mobile-detail-old-price">£{Number(p.price).toFixed(2)}</span>}
+          <strong>{'£'+price.toFixed(2)}{!isEggProduct?' / '+(p.unit==='kg'?'kg':unit):''}</strong>
+        </div>
+        {p.approximate_weight && <p className="mobile-detail-weight">{lang==='pl'?'Przybliżona waga produktu:':'Approximate product weight:'} {p.approximate_weight}</p>}
+        {p.unit==='kg' && !isEggProduct && <p className="mobile-detail-weight">{lang==='pl'?'Produkt jest ważony przed wysyłką. Cena końcowa zależy od rzeczywistej wagi.':'The product is weighed before dispatch. Final price depends on actual weight.'}</p>}
+        <h3>{lang==='pl'?'Opis produktu':'Product description'}</h3>
+        <p>{lang==='pl'?(p.description_pl||'Tradycyjny produkt POLSKA TRADYCJA.'):(p.description_en||'Traditional POLSKA TRADYCJA product.')}</p>
+        <button type="button" className="mobile-detail-add" onClick={()=>{add(p,1,unit);onClose()}}>+ {lang==='pl'?'DODAJ DO KOSZYKA':'ADD TO BASKET'}</button>
+      </div>
+    </section>
+  </div>
+}
+function Product({p,lang,add,cart,user,setCart,onOpenDetails}){
   const isMAProduct=(p.name_pl||'').trim().toUpperCase().startsWith('M.A')
   const isEggProduct=/jajk|egg/i.test(`${p.name_pl||''} ${p.name_en||''}`)
   const weightPriced=p.unit==='kg'
   const [qty,setQty]=useState(1)
   const [added,setAdded]=useState(false)
   const [unit,setUnit]=useState(weightPriced?'pcs':(p.unit||'pcs'))
+
+  const openDetails=()=>{if(typeof window!=='undefined' && window.matchMedia('(max-width:650px)').matches) onOpenDetails?.(p)}
 
   const cartUnit=weightPriced?'pcs':unit
   const cartItem=cart.find(x=>x.id===p.id && x.unit===cartUnit)
@@ -993,7 +1027,12 @@ function Product({p,lang,add,cart,user,setCart}){
 
   return <article id={`product-${p.id}`} className="card">
     <div
-      className="photo"
+      className="photo mobile-detail-trigger"
+      onClick={openDetails}
+      role="button"
+      tabIndex={0}
+      onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetails()}}}
+      aria-label={lang==='pl'?'Zobacz szczegóły produktu':'View product details'}
       style={{position:'relative',overflow:'visible'}}
     >
       {p.is_promotion && (
@@ -1017,7 +1056,7 @@ function Product({p,lang,add,cart,user,setCart}){
     <div className="info">
       <div className="names">
         <div>
-          <div className="namepl">{lang==='pl'?p.name_pl:p.name_en}</div>
+          <div className="namepl mobile-detail-trigger" onClick={openDetails}>{lang==='pl'?p.name_pl:p.name_en}</div>
           <div className="nameen">{lang==='pl'?p.name_en:p.name_pl}</div>
         </div>
         {!isEggProduct && <span className="badge">{weightPriced?(lang==='pl'?'szt.':'pcs'):unit}</span>}
