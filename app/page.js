@@ -455,8 +455,10 @@ const activePromotions=products.filter(p=>
           textAlign:'center',
           lineHeight:'1.55'
         }}>
-          <div style={{fontSize:'clamp(23px,3vw,32px)',fontWeight:'900',letterSpacing:'.3px',marginBottom:'9px'}}>
-            {lang==='pl'?'🎄 WESOŁYCH ŚWIĄT I SZCZĘŚLIWEGO NOWEGO ROKU! ✨':'🎄 MERRY CHRISTMAS & A HAPPY NEW YEAR! ✨'}
+          <div className="christmas-wish-title" style={{fontSize:'clamp(23px,3vw,32px)',fontWeight:'900',letterSpacing:'.3px',marginBottom:'9px'}}>
+            {lang==='pl'
+              ? <><span>🎄 WESOŁYCH ŚWIĄT I</span><span>SZCZĘŚLIWEGO NOWEGO ROKU! ✨</span></>
+              : <><span>🎄 MERRY CHRISTMAS &</span><span>A HAPPY NEW YEAR! ✨</span></>}
           </div>
           <div style={{fontSize:'clamp(15px,1.8vw,19px)',fontWeight:'600',maxWidth:'950px',margin:'0 auto'}}>
             {lang==='pl'
